@@ -1,0 +1,43 @@
+# Donut Detection Pipeline Configuration
+
+roi:
+  y_min_ratio: 0.03
+  y_max_ratio: 0.82
+  x_min_ratio: 0.08
+  x_max_ratio: 0.98
+
+preprocessing:
+  clahe_clip_limit: 2.0
+  clahe_tile_grid: [8, 8]
+  hsv_lower: [10, 10, 90]
+  hsv_upper: [45, 130, 255]
+
+morphology:
+  kernel_size: 5
+  open_iterations: 1
+  close_iterations: 2
+
+segmentation:
+  min_object_area: 1000
+  max_object_area: null
+  min_hole_area: 50
+  watershed_dist_ratio: 0.45
+  reject_border_touch: false
+
+quality_control:
+  min_circularity: 0.45
+  min_solidity: 0.70
+  aspect_ratio_min: 0.60
+  aspect_ratio_max: 1.40
+  require_hole: false  # When false, solid circles get classified with qc_status="REJECT_NO_HOLE" or marked accordingly
+
+calibration:
+  pixels_per_mm: null  # Optional float calibration factor
+
+execution:
+  mode: "sequential"  # Options: sequential, thread, process
+  workers: 4
+
+paths:
+  input_dir: "data/input"
+  output_dir: "data/results"
